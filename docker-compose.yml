@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  horussoft-agent:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - BLIP_IDENTIFIER=${BLIP_IDENTIFIER}
+      - BLIP_ACCESS_KEY=${BLIP_ACCESS_KEY}
+    # For dev/tests
+    command: python -m pytest

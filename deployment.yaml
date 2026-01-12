@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: horussoft-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: horussoft-agent
+  template:
+    metadata:
+      labels:
+        app: horussoft-agent
+    spec:
+      containers:
+        - name: horussoft-agent
+          image: horussoft-agent:latest
+          env:
+            - name: BLIP_IDENTIFIER
+              valueFrom:
+                secretKeyRef:
+                  name: blip-secrets
+                  key: identifier
+            - name: BLIP_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: blip-secrets
+                  key: accesskey
